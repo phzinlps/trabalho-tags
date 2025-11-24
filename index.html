@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Loja Online</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      min-height: 100vh;
+      background-color: #f4f4f4;
+    }
+
+    nav {
+      width: 220px;
+      background-color: #333;
+      color: white;
+      padding: 20px;
+      height: 100vh;
+      position: fixed;
+    }
+
+    nav h2 {
+      margin-bottom: 20px;
+    }
+
+    nav ul {
+      list-style: none;
+    }
+
+    nav ul li {
+      padding: 10px;
+      cursor: pointer;
+      border-bottom: 1px solid #444;
+    }
+
+    nav ul li:hover {
+      background-color: #444;
+    }
+
+    main {
+      margin-left: 220px;
+      padding: 30px;
+      flex: 1;
+      background-color: #fff;
+    }
+
+    section {
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    .btn {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #222;
+      color: #fff;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #eee;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h2>Menu</h2>
+    <ul>
+      <li onclick="showSection('inicio')">Início</li>
+      <li onclick="showSection('produtos')">Produtos</li>
+      <li onclick="showSection('sobre')">Sobre nós</li>
+      <li onclick="showSection('contato')">Contato</li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="inicio" class="active">
+      <h1>Ofertas Especiais do Mês</h1>
+      <p>Aproveite descontos imperdíveis nos nossos produtos! Só até o final do mês.</p>
+    </section>
+
+    <section id="produtos">
+      <h1>Produtos Disponíveis</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Descrição</th>
+            <th>Preço</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Produto 1</td>
+            <td>Ótimo para o dia a dia. Confortável e durável.</td>
+            <td>R$ 50,00</td>
+            <td><button class="btn">Adicionar ao Carrinho</button></td>
+          </tr>
+          <tr>
+            <td>Produto 2</td>
+            <td>Design moderno e alta performance.</td>
+            <td>R$ 30,00</td>
+            <td><button class="btn">Adicionar ao Carrinho</button></td>
+          </tr>
+          <tr>
+            <td>Produto 3</td>
+            <td>Ideal para quem busca qualidade e sofisticação.</td>
+            <td>R$ 120,00</td>
+            <td><button class="btn">Adicionar ao Carrinho</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <br />
+      <button class="btn">Finalizar Compra</button>
+    </section>
+
+    <section id="sobre">
+      <h1>Sobre Nós</h1>
+      <p>Somos uma loja online especializada em produtos de alta qualidade, com preços justos e entrega rápida. Nosso compromisso é com a satisfação do cliente!</p>
+    </section>
+
+    <section id="contato">
+      <h1>Contato</h1>
+      <p>Entre em contato conosco pelo email: <a href="mailto:contato@lojaonline.com.br">contato@lojaonline.com.br</a></p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Loja Online - Todos os direitos reservados.
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
